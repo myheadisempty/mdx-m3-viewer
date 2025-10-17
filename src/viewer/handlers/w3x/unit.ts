@@ -15,10 +15,10 @@ export default class Unit extends Widget {
   /**
    * StartLocation.mdx (and others?) seems to be built-in, and has no row.
    */
-  row: MappedDataRow | undefined;
+  override row: MappedDataRow | undefined;
 
   constructor(map: War3MapViewerMap, model: MdxModel, row: MappedDataRow | undefined, unit: DooUnit) {
-    super(map, model);
+    super(map, model, row);
 
     const instance = this.instance;
 

@@ -52,10 +52,11 @@ function selectSequence(type: string, sequences: Sequence[]): FilteredSequence {
   return sequence;
 }
 
-export default function randomStandSequence(target: MdxModelInstance): void {
+export default function randomStandSequence(target: MdxModelInstance, animprops?: string): void {
   const model = <MdxModel>target.model;
   const sequences = model.sequences;
-  const sequence = selectSequence('stand', sequences);
+  const sequenceType = animprops ? 'stand ' + animprops.split(',')[0] : 'stand';
+  const sequence = selectSequence(sequenceType, sequences);
 
   if (sequence) {
     target.setSequence(sequence.index);

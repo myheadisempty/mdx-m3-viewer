@@ -10,10 +10,10 @@ import { Widget } from './widget';
  * A doodad.
  */
 export default class Doodad extends Widget {
-  row: MappedDataRow;
+  override row: MappedDataRow;
 
   constructor(map: War3MapViewerMap, model: MdxModel, row: MappedDataRow, doodad: DooDoodad) {
-    super(map, model);
+    super(map, model, row);
 
     const instance = this.instance;
 
